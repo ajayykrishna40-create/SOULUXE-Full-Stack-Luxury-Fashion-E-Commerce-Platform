@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SOULUXE.in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Integral+CF:wght@700&family=Satoshi:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Satoshi', Arial, sans-serif; background: #fff; }
+
+    /* TOP BANNER */
+    .top-banner {
+      background: black;
+      color: white;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 20px;
+      position: relative;
+    }
+    .top-banner a { color: white; text-decoration: underline; }
+    .top-banner .close-btn {
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: white; font-size: 18px; cursor: pointer;
+    }
+
+    /* NAVBAR */
+    .navbar { border-bottom: 1px solid #eee; padding: 14px 0; }
+    .navbar .container { display: flex; align-items: center; gap: 24px; }
+    .navbar-brand { font-size: 26px; font-weight: 900; letter-spacing: -1px; color: #000 !important; text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { text-decoration: none; color: #333; font-size: 15px; }
+    .nav-links a:hover { color: #000; }
+    .search-bar {
+      flex: 1; background: #f0f0f0; border: none; border-radius: 30px;
+      padding: 9px 18px; font-size: 14px; outline: none;
+    }
+    .nav-icons { display: flex; gap: 16px; align-items: center; }
+    .nav-icons svg { width: 22px; height: 22px; cursor: pointer; }
+
+    /* HERO */
+    .hero {
+  position: relative;
+
+  background: 
+    linear-gradient(
+      to right,
+      white 25%,
+      rgba(255,255,255,0.9) 45%,
+      rgba(255,255,255,0.4) 50%,
+      transparent 65%
+    ),
+    url('hero.png');
+
+  background-size: 82% 120%;
+  background-repeat: no-repeat;
+  background-position: right center;
+
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+    .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .hero-text h1 {
+      font-size: 52px; font-weight: 900; line-height: 1.05;
+      text-transform: uppercase; letter-spacing: -2px;
+    }
+    .hero-text p { color: #888; margin: 18px 0; font-size: 15px; line-height: 1.6; max-width: 380px; }
+    .btn-shop {
+      background: black; color: white; border: none;
+      border-radius: 30px; padding: 14px 48px; font-size: 15px;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .hero-stats { display: flex; gap: 40px; margin-top: 40px; }
+    .hero-stats .stat { border-left: 2px solid #e0e0e0; padding-left: 16px; }
+    .hero-stats .stat:first-child { border-left: none; padding-left: 0; }
+    .hero-stats .stat h3 { font-size: 32px; font-weight: 900; }
+    .hero-stats .stat p { color: #888; font-size: 13px; }
+    .hero-img { width: 420px; max-width: 45vw; }
+    .hero-img img { width: 100%; }
+
+    /* BRANDS */
+    .brands-strip {
+      background: black; color: white;
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 18px 40px; gap: 20px;
+    }
+    .brands-strip span { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; white-space: nowrap; }
+
+    /* SECTION HEADING */
+    .section-heading {
+      text-align: center; font-size: 36px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: -1px; margin-bottom: 30px;
+    }
+
+    /* PRODUCTS GRID */
+    .products-section { padding: 50px 0; }
+    .product-card {
+      cursor: pointer; padding: 10px;
+      transition: transform 0.2s; border: none;
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-card img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover;
+      border-radius: 16px; background: #f5f5f5;
+    }
+    .product-card .prod-name { font-size: 15px; font-weight: 700; margin-top: 10px; }
+    .product-card .prod-rating { color: #f5a623; font-size: 13px; }
+    .product-card .prod-price { font-weight: 700; font-size: 16px; }
+    .product-card .prod-old { text-decoration: line-through; color: #aaa; margin-left: 8px; font-size: 14px; }
+    .product-card .prod-discount { color: #ff3333; font-size: 12px; background: #ffe0e0; border-radius: 20px; padding: 2px 8px; margin-left: 6px; }
+    .view-all-btn {
+      display: block; margin: 20px auto 0; width: fit-content;
+      padding: 12px 48px; border: 1px solid #333; border-radius: 30px;
+      background: white; font-size: 15px; font-weight: 600; cursor: pointer;
+      text-decoration: none; color: #000;
+    }
+    .view-all-btn:hover { background: #000; color: #fff; }
+
+    /* BROWSE BY DRESS STYLE */
+    .browse-section { padding: 50px 0; }
+    .browse-grid { background: #f0f0f0; border-radius: 24px; padding: 30px; }
+    .browse-grid .row { gap: 0; }
+    .browse-card {
+      border-radius: 16px; overflow: hidden; position: relative;
+      margin: 8px; height: 200px; cursor: pointer;
+    }
+    .browse-card img { width: 100%; height: 100%; object-fit: cover; }
+    .browse-card .label {
+      position: absolute; bottom: 16px; left: 16px;
+      font-size: 20px; font-weight: 800; color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .browse-card-tall { height: 250px; }
+
+    /* REVIEWS */
+    .reviews-section { padding: 50px 0; }
+    .review-card {
+      border: 1px solid #eee; border-radius: 20px; padding: 24px;
+      min-height: 200px; margin: 8px 0;
+    }
+    .review-card .stars { color: #f5a623; font-size: 16px; }
+    .review-card h5 { font-weight: 700; margin: 10px 0 6px; }
+    .review-card p { color: #555; font-size: 14px; line-height: 1.6; }
+    .review-card .date { color: #aaa; font-size: 12px; margin-top: 10px; }
+    .reviews-nav button {
+      background: #f0f0f0; border: none; width: 40px; height: 40px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; margin: 0 4px;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: black; color: white; border-radius: 24px;
+      padding: 50px 60px; display: flex; align-items: center;
+      justify-content: space-between; gap: 30px; margin: 40px 0;
+    }
+    .newsletter h2 { font-size: 36px; font-weight: 900; max-width: 400px; line-height: 1.2; text-transform: uppercase; }
+    .newsletter-form { display: flex; gap: 12px; }
+    .newsletter-form input {
+      background: #222; border: none; border-radius: 30px; color: white;
+      padding: 12px 20px; font-size: 14px; width: 280px; outline: none;
+    }
+    .newsletter-form input::placeholder { color: #888; }
+    .newsletter-form button {
+      background: white; color: black; border: none; border-radius: 30px;
+      padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer { padding: 50px 0 30px; border-top: 1px solid #eee; }
+    .footer-brand { font-size: 24px; font-weight: 900; margin-bottom: 14px; }
+    .footer-tagline { color: #888; font-size: 14px; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px; border: 1px solid #ddd; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; color: #333;
+    }
+    .footer h6 { font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer ul { list-style: none; padding: 0; }
+    .footer ul li { margin-bottom: 10px; }
+    .footer ul li a { text-decoration: none; color: #666; font-size: 14px; }
+    .footer ul li a:hover { color: #000; }
+    .footer-bottom { border-top: 1px solid #eee; padding-top: 20px; margin-top: 30px; font-size: 13px; color: #888; display: flex; justify-content: space-between; align-items: center; }
+    .payment-icons { display: flex; gap: 8px; }
+    .payment-icons img { height: 24px; }
+
+    @media (max-width: 768px) {
+      .hero-img { display: none; }
+      .hero-text h1 { font-size: 36px; }
+      .newsletter { flex-direction: column; padding: 30px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { width: 100%; }
+    }
+    .profile-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 60px;
+  width: 220px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  border: 1px solid #f0f0f0;
+  animation: fadeIn 0.2s ease;
+  transition: 0.2s ease; /* ✅ merged here */
+  z-index: 1000;
+}
+
+/* arrow */
+.profile-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 15px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent transparent #fff transparent;
+}
+
+/* email */
+.profile-menu p {
+  margin: 0;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+/* links */
+.profile-menu a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.profile-menu a:hover {
+  background: #f7f7f7;
+  color: #000;
+  padding-left: 20px;
+}
+
+/* divider */
+.profile-menu a:last-child {
+  border-top: 1px solid #f3f3f3;
+  margin-top: 5px;
+}
+
+/* animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  Sign up and get 20% off to your first order. <a href="#">Sign Up Now</a>
+  <button class="close-btn" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar bg-white">
+  <div class="container">
+  <a class="navbar-brand d-flex align-items-center gap-0.2" href="#">
+  <img src="logo.png" style="height:50px;">
+  <span style="font-weight:900;">SOULUXE.in</span>
+</a>
+    <div class="nav-links d-none d-lg-flex">
+      <a href="shop.html">Shop ▾</a>
+      <a href="#">On Sale</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Brands</a>
+    </div>
+    <input id="searchInput" class="search-bar" placeholder=" Search for products...">
+    <div class="nav-icons">
+  <!-- CART BUTTON FIX -->
+  <a href="cart.html" style="color:inherit; position:relative;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span id="cart-count" style="
+  position:absolute; top:-6px; right:-8px;
+  background:red; color:white;
+  font-size:10px; padding:2px 6px;
+  border-radius:50%;">0</span>
+  </a>
+  
+<!-- PROFILE -->
+      <div class="container d-flex justify-content-between align-items-center">
+        <i class="fa-solid fa-user" id="profileBtn" style="font-size:20px; cursor:pointer;"></i>
+
+        <div id="profileMenu" class="profile-menu"></div>
+      </div>
+
+</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Find Clothes<br>That Matches<br>Your Style</h1>
+      <p>Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.</p>
+      <a href="#products" class="btn-shop">Shop Now</a>
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>200+</h3>
+          <p>International Brands</p>
+        </div>
+        <div class="stat">
+          <h3>2,000+</h3>
+          <p>High-Quality Products</p>
+        </div>
+        <div class="stat">
+          <h3>30,000+</h3>
+          <p>Happy Customers</p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-strip">
+  <span>VERSACE</span>
+  <span>ZARA</span>
+  <span>GUCCI</span>
+  <span>PRADA</span>
+  <span>Calvin Klein</span>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="products-section container" id="products">
+  <h2 class="section-heading">New Arrivals</h2>
+  <div class="row" id="new-arrivals-list">
+    <div class="col-12 text-center py-5"><div class="spinner-border"></div></div>
+  </div>
+  <div class="text-center mt-3">
+    <a href="#" class="view-all-btn">View All</a>
+  </div>
+</section>
+
+<hr class="container" style="opacity:0.15">
+
+<!-- TOP SELLING -->
+<section class="products-section container">
+  <h2 class="section-heading">Top Selling</h2>
+  <div class="row" id="top-selling-list">
+    <div class="col-12 text-center py-5"><div class="spinner-border"></div></div>
+  </div>
+  <div class="text-center mt-3">
+    <a href="#" class="view-all-btn">View All</a>
+  </div>
+</section>
+
+<!-- BROWSE BY DRESS STYLE -->
+<section class="browse-section container">
+  <h2 class="section-heading">Browse By Dress Style</h2>
+  <div class="browse-grid">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div class="browse-card" style="flex:1;min-width:220px;" onclick="window.location.href='category.html?category=casual'">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1400&q=100" alt="Casual">
+        <div class="label">Casual</div>
+      </div>
+      <div class="browse-card browse-card-tall" style="flex:2;min-width:300px;" onclick="window.location.href='category.html?category=Formal'">
+        <img src="https://images.unsplash.com/photo-1602810320073-1230c46d89d4?w=1600&q=100" alt="Formal">
+        <div class="label">Formal</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;">
+      <div class="browse-card browse-card-tall" style="flex:2;min-width:300px;" onclick="window.location.href='category.html?category=party'">
+        <img src="https://images.unsplash.com/photo-1727524366429-27de8607d5f6?w=1600&q=100" alt="Party Wear">
+        <div class="label">Party</div>
+      </div>
+      <div class="browse-card" style="flex:1;min-width:220px;" onclick="window.location.href='category.html?category=gym'">
+        <img src="https://plus.unsplash.com/premium_photo-1727443897545-3abccf78182a?w=1600&q=100" alt="Gym">
+        <div class="label">Gym</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR HAPPY CUSTOMERS -->
+<section class="reviews-section container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+    <h2 class="section-heading" style="margin-bottom:0;">Our Happy Customers</h2>
+    <div class="reviews-nav">
+      <button>←</button>
+      <button>→</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h5>Sarah M. ✓</h5>
+        <p>"I'm blown away by the quality and style of the clothes I received from SOULUXE.in. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."</p>
+        <div class="date">Posted on August 14, 2023</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h5>Alex K. ✓</h5>
+        <p>"Finding clothes that align with my personal style used to be a challenge until I discovered SOULUXE.in. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions."</p>
+        <div class="date">Posted on August 15, 2023</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h5>James L. ✓</h5>
+        <p>"As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon SOULUXE.in. The selection of clothes is not only diverse but also on-point with the latest trends."</p>
+        <div class="date">Posted on August 16, 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="container">
+  <div class="newsletter">
+    <h2>Stay Upto Date About Our Latest Offers</h2>
+    <div>
+      <div class="newsletter-form mb-3">
+        <input type="email" placeholder="✉  Enter your email address">
+        <button>Subscribe to Newsletter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="container">
+  <div class="row">
+    <div class="col-md-3 mb-4">
+      <div class="footer-brand">SOULUXE.in</div>
+      <div class="footer-tagline">We have clothes that suits your style and which you're proud to wear. From Women to men.</div>
+      <div class="footer-social">
+        <a href="#">𝕏</a>
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+      </div>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Company</h6>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Works</a></li>
+        <li><a href="#">Career</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Help</h6>
+      <ul>
+        <li><a href="#">Customer Support</a></li>
+        <li><a href="#">Delivery Details</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>FAQ</h6>
+      <ul>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Manage Deliveries</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Payments</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Resources</h6>
+      <ul>
+        <li><a href="#">Free eBooks</a></li>
+        <li><a href="#">Development Tutorial</a></li>
+        <li><a href="#">How to - Blog</a></li>
+        <li><a href="#">Youtube Playlist</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>SOULUXE.in © 2000-2023, All Rights Reserved</span>
+    <div class="payment-icons">
+      <span style="background:#1a1f71;color:white;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">VISA</span>
+      <span style="background:#eb001b;color:white;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">MC</span>
+      <span style="background:#003087;color:white;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">PayPal</span>
+      <span style="background:#000;color:white;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+let allProducts = []; // store all products globally
+
+// LOAD PRODUCTS FROM API
+async function loadProducts() {
+  try {
+    const res = await fetch("http://127.0.0.1:8000/products");
+    const products = await res.json();
+
+    allProducts = products;
+
+    // 🟢 NEW ARRIVALS → latest products (reverse order)
+    const newArrivals = [...products].reverse().slice(0, 4);
+
+    // 🔵 TOP SELLING → random products (temporary logic)
+    const topSelling = [...products]
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 4);
+
+    renderProducts("new-arrivals-list", newArrivals);
+    renderProducts("top-selling-list", topSelling);
+
+    attachViewAllEvents();
+    attachSearchEvent();
+
+  } catch (error) {
+    console.error("Error loading products:", error);
+  }
+}
+
+// RENDER PRODUCTS
+function renderProducts(containerId, products) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  if (products.length === 0) {
+    container.innerHTML =
+      '<div class="col-12 text-center text-muted py-4">No products found</div>';
+    return;
+  }
+
+  products.forEach(product => {
+    container.innerHTML += `
+      <div class="col-6 col-md-3 mb-4">
+        <div class="product-card" onclick="goToProduct(${product.id})">
+          <img src="${product.image_url || 'https://via.placeholder.com/300x300?text=No+Image'}"
+               onerror="this.src='https://via.placeholder.com/300x300?text=No+Image'">
+          <div class="prod-name">${product.name}</div>
+          <div class="prod-rating">★★★★☆ 
+            <span style="color:#888;font-size:12px;">(4.5/5)</span>
+          </div>
+          <div class="mt-1">
+            <span class="prod-price">₹${product.price}</span>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+// VIEW ALL BUTTON LOGIC
+function attachViewAllEvents() {
+  const buttons = document.querySelectorAll(".view-all-btn");
+
+  // New Arrivals → show latest first
+  buttons[0].addEventListener("click", function(e) {
+    e.preventDefault();
+    const sorted = [...allProducts].reverse();
+    renderProducts("new-arrivals-list", sorted);
+  });
+
+  // Top Selling → random or later sales-based
+  buttons[1].addEventListener("click", function(e) {
+    e.preventDefault();
+    const shuffled = [...allProducts].sort(() => 0.5 - Math.random());
+    renderProducts("top-selling-list", shuffled);
+  });
+}
+// SEARCH FUNCTIONALITY
+function attachSearchEvent() {
+  const searchInput = document.querySelector(".search-bar");
+
+  searchInput.addEventListener("input", function () {
+    const query = this.value.toLowerCase().trim();
+
+    if (query === "") {
+      // Reset to default view
+      renderProducts("new-arrivals-list", allProducts.slice(0, 4));
+      renderProducts("top-selling-list", allProducts.slice(0, 4));
+      return;
+    }
+
+    const filtered = allProducts.filter(product =>
+      product.name.toLowerCase().includes(query) ||
+      product.description.toLowerCase().includes(query)
+    );
+
+    renderProducts("new-arrivals-list", filtered);
+    renderProducts("top-selling-list", filtered);
+  });
+}
+
+// NAVIGATION
+function goToProduct(id) {
+  window.location.href = `product.html?id=${id}`;
+}
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cart-count").innerText = count;
+}
+
+updateCartCount();
+
+const profileBtn = document.getElementById("profileBtn");
+const profileMenu = document.getElementById("profileMenu");
+
+// ✅ TOGGLE MENU
+profileBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // IMPORTANT (prevents instant close)
+
+    let user = localStorage.getItem("user");
+
+    if (profileMenu.style.display === "block") {
+        profileMenu.style.display = "none";
+        return;
+    }
+
+    let email;
+
+    
+    if (user) {
+    user = JSON.parse(user);
+
+    profileMenu.innerHTML = `
+        <p>👤 ${user.name}</p>
+        <a href="orders.html">📦 Your Orders</a>
+        <a href="#" id="logoutBtn">🚪 Logout</a>
+    `;
+} 
+
+    else {
+        profileMenu.innerHTML = `
+            <a href="login.html">Login</a>
+        `;
+    }
+
+    profileMenu.style.display = "block";
+});
+
+
+// ✅ CLOSE DROPDOWN WHEN CLICK OUTSIDE
+document.addEventListener("click", (e) => {
+    if (!profileMenu.contains(e.target) && e.target !== profileBtn) {
+        profileMenu.style.display = "none";
+    }
+});
+
+
+// ✅ HANDLE MENU CLICKS (Logout etc.)
+profileMenu.addEventListener("click", (e) => {
+
+    if (e.target.id === "logoutBtn") {
+        e.preventDefault();
+
+        localStorage.removeItem("user");
+
+        window.location.href = "login.html";
+    }
+
+});
+// INIT
+loadProducts();
+</script>
+</body>
+</html>

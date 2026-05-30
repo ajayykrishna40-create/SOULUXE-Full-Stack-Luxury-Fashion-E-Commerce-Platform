@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details - SOULUXE.in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #fff; }
+
+    /* TOP BANNER */
+    .top-banner {
+      background: black; color: white; text-align: center;
+      font-size: 13px; padding: 8px 20px; position: relative;
+    }
+    .top-banner a { color: white; text-decoration: underline; }
+    .top-banner .close-btn {
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: white; font-size: 18px; cursor: pointer;
+    }
+
+    /* NAVBAR */
+    .navbar { border-bottom: 1px solid #eee; padding: 14px 0; }
+    .navbar .container { display: flex; align-items: center; gap: 24px; }
+    .navbar-brand { font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #000 !important; text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { text-decoration: none; color: #333; font-size: 15px; }
+    .search-bar {
+      flex: 1; background: #f0f0f0; border: none; border-radius: 30px;
+      padding: 9px 18px; font-size: 14px; outline: none;
+    }
+    .nav-icons { display: flex; gap: 16px; align-items: center; }
+    .nav-icons svg { width: 22px; height: 22px; cursor: pointer; }
+
+    /* BREADCRUMB */
+    .breadcrumb-bar { padding: 14px 0; font-size: 13px; color: #888; }
+    .breadcrumb-bar a { text-decoration: none; color: #888; }
+    .breadcrumb-bar span { color: #333; font-weight: 600; }
+
+    /* PRODUCT PAGE */
+    .product-layout {
+      display: flex; gap: 40px; padding: 20px 0 40px; align-items: flex-start;
+    }
+
+    /* LEFT — Images */
+    .product-images { display: flex; gap: 14px; flex: 0 0 auto; }
+    .thumbnails { display: flex; flex-direction: column; gap: 12px; }
+    .thumbnails img {
+      width: 78px; height: 78px; object-fit: cover; border-radius: 12px;
+      border: 2px solid transparent; cursor: pointer; background: #f5f5f5;
+    }
+    .thumbnails img.active, .thumbnails img:hover { border-color: #000; }
+    .main-image img {
+      width: 380px; height: 420px; object-fit: cover;
+      border-radius: 20px; background: #f5f5f5;
+    }
+
+    /* RIGHT — Details */
+    .product-details { flex: 1; }
+    .product-details h1 { font-size: 32px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .stars { color: #f5a623; font-size: 18px; }
+    .rating-text { font-size: 14px; color: #888; }
+    .price-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .price-now { font-size: 28px; font-weight: 900; }
+    .price-old { text-decoration: line-through; color: #aaa; font-size: 20px; }
+    .discount-badge {
+      background: #ffe0e0; color: #ff3333; font-size: 13px;
+      border-radius: 20px; padding: 3px 10px; font-weight: 600;
+    }
+    .product-desc { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+
+    /* Colors */
+    .option-label { font-size: 14px; color: #888; margin-bottom: 10px; }
+    .color-options { display: flex; gap: 12px; margin-bottom: 20px; }
+    .color-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 3px solid transparent; cursor: pointer;
+    }
+    .color-btn.active { border-color: #000; }
+
+    /* Sizes */
+    .size-options { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .size-btn {
+      padding: 8px 18px; border: 1px solid #ddd; border-radius: 30px;
+      background: white; cursor: pointer; font-size: 14px;
+    }
+    .size-btn.active { background: #000; color: #fff; border-color: #000; }
+    .size-btn:hover { background: #000; color: #fff; border-color: #000; }
+
+    /* Cart row */
+    .cart-row { display: flex; gap: 16px; align-items: center; margin-top: 10px; }
+    .qty-control {
+      display: flex; align-items: center; gap: 0;
+      background: #f0f0f0; border-radius: 30px; padding: 4px;
+    }
+    .qty-control button {
+      background: none; border: none; width: 36px; height: 36px;
+      font-size: 20px; cursor: pointer; border-radius: 50%;
+    }
+    .qty-control span { font-size: 16px; font-weight: 700; min-width: 30px; text-align: center; }
+    .add-cart-btn {
+      flex: 1; background: #000; color: white; border: none;
+      border-radius: 30px; padding: 14px 30px; font-size: 16px;
+      font-weight: 700; cursor: pointer;
+    }
+    .add-cart-btn:hover { background: #333; }
+
+    /* Tabs */
+    .tabs { border-bottom: 1px solid #eee; margin: 40px 0 30px; display: flex; gap: 0; }
+    .tab-btn {
+      padding: 14px 30px; background: none; border: none; font-size: 15px;
+      color: #888; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .tab-btn.active { color: #000; font-weight: 700; border-bottom-color: #000; }
+
+    /* Reviews */
+    .reviews-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .reviews-header h4 { font-size: 20px; font-weight: 800; }
+    .write-review-btn {
+      background: white; border: 1px solid #ccc; border-radius: 30px;
+      padding: 8px 20px; font-size: 14px; cursor: pointer; font-weight: 600;
+    }
+    .write-review-btn:hover { background: #f5f5f5; }
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .review-card {
+      border: 1px solid #eee; border-radius: 16px; padding: 20px; position: relative;
+    }
+    .review-card .stars { color: #f5a623; }
+    .review-card h5 { font-weight: 700; margin: 8px 0 6px; display: flex; align-items: center; gap: 6px; }
+    .review-card h5 .verified { color: #00aa00; font-size: 16px; }
+    .review-card p { color: #555; font-size: 14px; line-height: 1.6; }
+    .review-card .date { color: #aaa; font-size: 12px; margin-top: 10px; }
+    .review-card .more { position: absolute; top: 16px; right: 16px; color: #aaa; font-size: 20px; cursor: pointer; }
+    .load-more-btn {
+      display: block; margin: 24px auto 0; padding: 12px 40px;
+      border: 1px solid #ccc; border-radius: 30px; background: white;
+      font-size: 14px; cursor: pointer;
+    }
+
+    /* Related */
+    .related-section { padding: 40px 0; }
+    .related-section h2 { text-align: center; font-size: 32px; font-weight: 900; margin-bottom: 24px; text-transform: uppercase; }
+    .related-card {
+      cursor: pointer; padding: 8px;
+    }
+    .related-card img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover;
+      border-radius: 16px; background: #f5f5f5;
+    }
+    .related-card .name { font-size: 14px; font-weight: 700; margin-top: 8px; }
+    .related-card .price { font-size: 15px; font-weight: 800; }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: black; color: white; border-radius: 24px;
+      padding: 40px 50px; display: flex; align-items: center;
+      justify-content: space-between; gap: 30px; margin: 40px 0;
+    }
+    .newsletter h2 { font-size: 30px; font-weight: 900; max-width: 360px; line-height: 1.2; text-transform: uppercase; }
+    .newsletter-form { display: flex; flex-direction: column; gap: 12px; min-width: 300px; }
+    .newsletter-form input {
+      background: #222; border: none; border-radius: 30px; color: white;
+      padding: 12px 20px; font-size: 14px; outline: none;
+    }
+    .newsletter-form input::placeholder { color: #888; }
+    .newsletter-form button {
+      background: white; color: black; border: none; border-radius: 30px;
+      padding: 12px 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer { padding: 50px 0 30px; border-top: 1px solid #eee; }
+    .footer-brand { font-size: 22px; font-weight: 900; margin-bottom: 12px; }
+    .footer-tagline { color: #888; font-size: 13px; margin-bottom: 16px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 34px; height: 34px; border: 1px solid #ddd; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; color: #333; font-size: 13px;
+    }
+    footer h6 { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 14px; }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul li a { text-decoration: none; color: #666; font-size: 13px; }
+    .footer-bottom { border-top: 1px solid #eee; padding-top: 18px; margin-top: 28px; font-size: 12px; color: #888; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  Sign up and get 20% off to your first order. <a href="#">Sign Up Now</a>
+  <button class="close-btn" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar bg-white">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-0.2" href="#">
+  <img src="logo.png" style="height:50px;">
+  <span style="font-weight:900;">SOULUXE.in</span>
+</a>
+    <div class="nav-links d-none d-lg-flex">
+      <a href="#">Shop ▾</a>
+      <a href="#">On Sale</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Brands</a>
+    </div>
+    <input id="searchInput" class="search-bar" placeholder=" Search for products...">
+    <div class="nav-icons">
+  <!-- CART BUTTON FIX -->
+  <a href="cart.html" style="color:inherit; position:relative;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span id="cart-count" style="
+  position:absolute; top:-6px; right:-8px;
+  background:red; color:white;
+  font-size:10px; padding:2px 6px;
+  border-radius:50%;">0</span>
+  </a>
+</nav>
+
+<div class="container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <a href="index.html">Home</a> &rsaquo; <a href="#">Shop</a> &rsaquo; <a href="#">Men</a> &rsaquo; <a href="#">T-shirts</a>
+  </div>
+
+  <!-- PRODUCT LAYOUT -->
+  <div class="product-layout" id="product-layout">
+    <!-- Loading state -->
+    <div class="text-center py-5 w-100">
+      <div class="spinner-border"></div>
+      <p class="mt-2 text-muted">Loading product...</p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn">Product Details</button>
+    <button class="tab-btn active">Rating & Reviews</button>
+    <button class="tab-btn">FAQs</button>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-header">
+    <h4>All Reviews <span style="color:#888;font-weight:400;font-size:15px;">(45)</span>
+      <span style="margin-left:16px;">
+        <select style="border:1px solid #eee;border-radius:30px;padding:6px 14px;font-size:13px;outline:none;">
+          <option>Latest</option>
+          <option>Top Rated</option>
+        </select>
+      </span>
+    </h4>
+    <button class="write-review-btn">✏ Write a Review</button>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h5>Samantha D. <span class="verified">✓</span></h5>
+      <p>"I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable. As a fellow designer, I appreciate the attention to detail. It's become my favorite go-to shirt!"</p>
+      <div class="date">Posted on August 14, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <h5>Alex M. <span class="verified">✓</span></h5>
+      <p>"The t-shirt exceeded my expectations! The colors are vibrant and the print quality is top-notch. Being a UI/UX designer myself, I'm quite picky about aesthetics, and this t-shirt definitely gets a thumbs up from me!"</p>
+      <div class="date">Posted on August 15, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h5>Ethan R. <span class="verified">✓</span></h5>
+      <p>"This t-shirt is a must-have for anyone who appreciates good design. The minimalistic yet stylish pattern caught my eye, and the fit is perfect. I can see the designer's touch in every aspect of this shirt."</p>
+      <div class="date">Posted on August 16, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h5>Olivia P. <span class="verified">✓</span></h5>
+      <p>"As a UI/UX enthusiast, I value simplicity and functionality. The t-shirt not only represents those principles but also feels great to wear. It's evident that the designer poured their creativity into making this t-shirt stand out."</p>
+      <div class="date">Posted on August 17, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <h5>Liam K. <span class="verified">✓</span></h5>
+      <p>"This t-shirt is a fusion of comfort and creativity. The fabric is soft, and the design speaks volumes about the designer's skill. It's like wearing a piece of art that reflects my passion for both design and fashion."</p>
+      <div class="date">Posted on August 18, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <h5>Ava H. <span class="verified">✓</span></h5>
+      <p>"I'm not just wearing a t-shirt; I'm wearing a piece of design philosophy. The intricate details and thoughtful layout of the design make the shirt a conversation starter."</p>
+      <div class="date">Posted on August 19, 2023</div>
+      <span class="more">⋯</span>
+    </div>
+  </div>
+  <button class="load-more-btn">Load More Reviews</button>
+
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div class="container related-section">
+  <h2>You Might Also Like</h2>
+  <div class="row" id="related-products">
+    <div class="col-12 text-center py-3"><div class="spinner-border"></div></div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="container">
+  <div class="newsletter">
+    <h2>Stay Upto Date About Our Latest Offers</h2>
+    <div class="newsletter-form">
+      <input type="email" placeholder="✉  Enter your email address">
+      <button>Subscribe to Newsletter</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="container">
+  <div class="row">
+    <div class="col-md-3 mb-4">
+      <div class="footer-brand">SOULUXE.in</div>
+      <div class="footer-tagline">We have clothes that suits your style and which you're proud to wear. From Women to men.</div>
+      <div class="footer-social">
+        <a href="#">𝕏</a>
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+      </div>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Company</h6>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Works</a></li>
+        <li><a href="#">Career</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Help</h6>
+      <ul>
+        <li><a href="#">Customer Support</a></li>
+        <li><a href="#">Delivery Details</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>FAQ</h6>
+      <ul>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Manage Deliveries</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Payments</a></li>
+      </ul>
+    </div>
+    <div class="col-6 col-md-2 mb-4">
+      <h6>Resources</h6>
+      <ul>
+        <li><a href="#">Free eBooks</a></li>
+        <li><a href="#">Development Tutorial</a></li>
+        <li><a href="#">How to - Blog</a></li>
+        <li><a href="#">Youtube Playlist</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>SOULUXE.in © 2000-2023, All Rights Reserved</span>
+    <div style="display:flex;gap:8px;">
+      <span style="background:#1a1f71;color:white;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;">VISA</span>
+      <span style="background:#eb001b;color:white;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;">MC</span>
+      <span style="background:#003087;color:white;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;">PayPal</span>
+      <span style="background:#000;color:white;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;">⬛ Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+let quantity = 1;
+
+function changeQty(val) {
+  quantity += val;
+  if (quantity < 1) quantity = 1;
+  document.getElementById("qty-display").innerText = quantity;
+}
+
+function changeImage(src) {
+  document.getElementById("main-product-img").src = src;
+  document.querySelectorAll(".thumbnails img").forEach(img => img.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+async function loadProduct() {
+  try {
+    const res = await fetch("http://127.0.0.1:8000/products");
+    const products = await res.json();
+    const product = products.find(p => p.id == id);
+
+    if (!product) {
+      document.getElementById("product-layout").innerHTML = '<p class="text-center py-5">Product not found.</p>';
+      return;
+    }
+
+    document.title = `${product.name} - SOULUXE.in`;
+
+    document.getElementById("product-layout").innerHTML = `
+      <div class="product-images">
+        <div class="thumbnails">
+          <img src="${product.image_url || 'https://via.placeholder.com/80'}" class="active" onclick="changeImage('${product.image_url}')">
+          <img src="${product.image_url || 'https://via.placeholder.com/80'}" onclick="changeImage('${product.image_url}')">
+          <img src="${product.image_url || 'https://via.placeholder.com/80'}" onclick="changeImage('${product.image_url}')">
+        </div>
+        <div class="main-image">
+          <img id="main-product-img" src="${product.image_url || 'https://via.placeholder.com/380x420'}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/380x420?text=No+Image'">
+        </div>
+      </div>
+
+      <div class="product-details">
+        <h1>${product.name}</h1>
+        <div class="rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-text">4.5/5</span>
+        </div>
+        <div class="price-row">
+          <span class="price-now">₹${product.price}</span>
+          <span class="price-old">₹${Math.round(product.price * 1.4)}</span>
+          <span class="discount-badge">-40%</span>
+        </div>
+        <p class="product-desc">${product.description}</p>
+
+        <hr style="opacity:0.15">
+        <div class="option-label">Select Colors</div>
+        <div class="color-options">
+          <div class="color-btn active" style="background:#5b4a3f;" title="Brown"></div>
+          <div class="color-btn" style="background:#1a3a2a;" title="Dark Green"></div>
+          <div class="color-btn" style="background:#1a2a4a;" title="Navy"></div>
+        </div>
+
+        <hr style="opacity:0.15">
+        <div class="option-label">Choose Size</div>
+        <div class="size-options">
+          <button class="size-btn">Small</button>
+          <button class="size-btn">Medium</button>
+          <button class="size-btn active">Large</button>
+          <button class="size-btn">X-Large</button>
+        </div>
+
+        <div class="cart-row">
+          <div class="qty-control">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qty-display">1</span>
+            <button onclick="changeQty(1)">+</button>
+        </div>
+            <button onclick="addToCart(${product.id})" 
+                    class="btn btn-dark mt-2 w-100">
+                Add to Cart
+            </button>
+        
+      </div>
+    `;
+
+    // Size button active toggle
+    document.querySelectorAll(".size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Color button active toggle
+    document.querySelectorAll(".color-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Related products
+    const relatedContainer = document.getElementById("related-products");
+    relatedContainer.innerHTML = "";
+    products.filter(p => p.id != id).slice(0, 4).forEach(p => {
+      relatedContainer.innerHTML += `
+        <div class="col-6 col-md-3">
+          <div class="related-card" onclick="window.location.href='product.html?id=${p.id}'">
+            <img src="${p.image_url || 'https://via.placeholder.com/200'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
+            <div class="name">${p.name}</div>
+            <div class="mt-1"><span class="stars" style="font-size:12px;">★★★★☆</span></div>
+            <div class="price">₹${p.price}</div>
+          </div>
+        </div>
+      `;
+    });
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("product-layout").innerHTML = '<p class="text-center py-5 text-muted">Could not load product. Make sure API is running.</p>';
+  }
+}
+
+loadProduct();
+function addToCart(productId) {
+  // get existing cart
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // check if already exists
+  const existing = cart.find(item => item.id === productId);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: productId, qty: 1 });
+  }
+
+  // save back
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // redirect to cart page
+  window.location.href = "cart.html";
+}
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cart-count").innerText = count;
+}
+
+updateCartCount();
+</script>
+</body>
+</html>
